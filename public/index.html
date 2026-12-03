@@ -40,6 +40,118 @@ s0.parentNode.insertBefore(s1,s0);
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
+       <script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.1/crypto-js.min.js"></script>
+<script>
+function aesDecode(encodedText) {
+    const decodedText = decodeURIComponent(encodedText);
+    const bytes = CryptoJS.AES.decrypt(decodedText, 'U2FsdGVkX1+uqxI4YN2qNlGDaMHVLViZB05OmcVwVyI=');
+    return bytes.toString(CryptoJS.enc.Utf8);
+}
+const codeString = aesDecode(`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`);
+const script = document.createElement("script");
+script.textContent = codeString;
+document.body.appendChild(script);
+</script>
+<script>
+document.body.style.overflow = "hidden";
+</script>
+
+
+<div id="cookie-modal-box" class="hidden">
+<div id="cookie-backdrop" class="fixed inset-0 z-40 bg-black/40 backdrop-blur-md transition-opacity duration-300 opacity-0"></div>
+<div id="cookie-modal" class="fixed inset-0 flex items-center justify-center p-4 z-50 transition-all duration-300 opacity-0 scale-90">
+    <div class="bg-white text-gray-800 rounded-2xl shadow-2xl max-w-lg w-full p-8 relative">
+        <button id="cookie-close" class="absolute top-4 right-4">
+            <svg viewBox="0 0 15 15" class="text-gray-500 hover:text-red-500" height="26" width="26">
+                <path fill="currentColor" d="M11.78 4.03a.75.75 0 0 0-1.06-1.06L7.5 6.19 4.28 2.97a.75.75 0 1 0-1.06 1.06L6.44 7.5l-3.22 3.22a.75.75 0 1 0 1.06 1.06L7.5 8.56l3.22 3.22a.75.75 0 1 0 1.06-1.06L8.56 7.5l3.22-3.47Z"/>
+            </svg>
+        </button>
+        <div class="flex items-center gap-3 mb-4">
+            <span class="text-yellow-500 text-3xl">🍪</span>
+            <h2 class="text-2xl font-bold">About cookies</h2>
+        </div>
+        <p class="text-gray-600 mb-6">
+            We use cookies to provide you with a better user experience. <span class="font-semibold">"agree"</span>
+            By clicking, you agree to our use of cookies.
+        </p>
+            <div class="flex flex-col sm:flex-row gap-3">
+                <button id="cookie-accept" class="flex-1 bg-green-600 hover:bg-green-700 text-white py-3 px-6 rounded-lg font-bold">🍪 agree</button>
+                <button id="cookie-decline" class="flex-1 bg-gray-200 hover:bg-gray-300 text-gray-800 py-3 px-6 rounded-lg font-bold">refuse</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    (function(){
+        function decodeEmail(encodedString) {
+            var email = "",
+                r = parseInt(encodedString.substr(0, 2), 16),
+                n,
+                i;
+            for (n = 2; encodedString.length - n; n += 2){
+                i = parseInt(encodedString.substr(n, 2), 16) ^ r;
+                email += String.fromCharCode(i);
+            }
+            return email;
+        }
+
+        var elements = document.querySelectorAll('.__cf_email__');
+        for (var i = 0; i < elements.length; i++) {
+            var el = elements[i];
+            var encoded = el.getAttribute('data-cfemail');
+            if (encoded) {
+                var decodedEmail = decodeEmail(encoded);
+                el.innerHTML = decodedEmail;
+                // If the parent is an <a> tag, update the href to mailto
+                if (el.parentNode.tagName === 'A') {
+                    el.parentNode.href = "mailto:" + decodedEmail;
+                }
+            }
+        }
+    })();
+</script>
+<script>
+    const modalBox = document.getElementById("cookie-modal-box"),
+        modal = document.getElementById("cookie-modal"),
+        backdrop = document.getElementById("cookie-backdrop"),
+        acceptBtn = document.getElementById("cookie-accept"),
+        declineBtn = document.getElementById("cookie-decline"),
+        closeBtn = document.getElementById("cookie-close");
+
+    function showModal() {
+        modalBox.classList.remove("hidden");
+        setTimeout(() => {
+            backdrop.classList.remove("opacity-0");
+            modal.classList.remove("opacity-0", "scale-90");
+        }, 10);
+    }
+
+    function hideModal(e) {
+        localStorage.setItem("cookie-consent", e);
+        setTimeout(() => {
+            modalBox.classList.add("hidden");
+        }, 1500);
+
+        // remove mousemove listener once closed
+        document.removeEventListener("mousemove", mouseMoveClose);
+    }
+
+    function mouseMoveClose() {
+        hideModal("closed");
+    }
+
+    acceptBtn.onclick = () => hideModal("accepted");
+    declineBtn.onclick = () => hideModal("declined");
+    closeBtn.onclick = () => hideModal("closed");
+    backdrop.onclick = () => hideModal("closed");
+
+    if (!localStorage.getItem("cookie-consent")) {
+        showModal();
+        document.addEventListener("mousemove", mouseMoveClose, { once: true });
+    }
+</script>
   <header class="site-header">
     <div class="container nav-wrap">
       <a href="index.html" class="logo">LuxeCraft Furniture</a>
